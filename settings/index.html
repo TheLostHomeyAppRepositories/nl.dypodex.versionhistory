@@ -4,6 +4,12 @@
     <script type="text/javascript" src="/homey.js" data-origin="settings"></script>
   </head>
   <body>
+    <aside id="firefoxBanner" hidden aria-labelledby="firefoxBannerTitle" style="background-color: #1976d2; color: #fff; padding: 16px; margin-bottom: 16px; border-radius: 8px;">
+      <h2 id="firefoxBannerTitle" style="margin: 0 0 8px;">Using Firefox?</h2>
+      <p style="margin: 0 0 8px;">Are you using Firefox? Get the extension for Firefox for a better experience. Access version history straight from the Flow editor using the new Firefox extension.</p>
+      <a id="firefoxExtensionLink" href="https://addons.mozilla.org/addon/flow-version-history-for-homey/" style="color: #fff; font-weight: bold; text-decoration: underline;">Get it now</a>
+    </aside>
+
     <header class="homey-header">
       <h1 class="homey-title">Flow Revisions</h1>
       <p class="homey-subtitle">View and restore saved flow revisions</p>
@@ -51,8 +57,17 @@
 
 
     <script type="text/javascript">
+      if (/Firefox|FxiOS/i.test(navigator.userAgent)) {
+        document.getElementById('firefoxBanner').hidden = false;
+      }
+
       function onHomeyReady(Homey) {
         Homey.ready();
+
+        document.getElementById('firefoxExtensionLink').addEventListener('click', function(event) {
+          event.preventDefault();
+          Homey.openURL('https://addons.mozilla.org/addon/flow-version-history-for-homey/');
+        });
 
         let maxRevisions;
 

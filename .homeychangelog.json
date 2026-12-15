@@ -88,5 +88,8 @@
   },
   "1.0.29": {
     "en": "Added banner informing Firefox users about the new Firefox extension"
+  },
+  "1.0.30": {
+    "en": "Update dependencies"
   }
 }
